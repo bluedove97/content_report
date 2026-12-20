@@ -27,4 +27,4 @@ DB에 등록된 한국 주식(KOSPI/KOSDAQ) 종목들에 대해
 | 가격/기술적 지표 | FinanceDataReader + pandas-ta |
 | 시장 재무비율 (PER/PBR 등) | pykrx (KRX 공식) |
 | 3개년 재무제표 | DART 공시 API (OpenDartReader) |
-| 종목 분석 AI | Claude API — claude-haiku-4-5-20251001 |
+| 종목 분석 AI | Claude API — claude-haiku-5-5 |

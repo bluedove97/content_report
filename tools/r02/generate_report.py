@@ -417,7 +417,7 @@ def _build_stock_section(row: dict) -> str:
       {"" if not summary else f'<div style="font-size:12px;color:#555;margin-top:6px;">{summary}</div>'}
     </div>
     {reason_html}
-    <p style="font-size:11px;color:#aaa;margin:8px 0 0 0;">※ 본 분석은 Claude(claude-haiku-4-5) AI 생성 참고 자료입니다. 투자 판단의 근거로 사용하지 마세요.</p>"""
+    <p style="font-size:11px;color:#aaa;margin:8px 0 0 0;">※ 본 분석은 Claude(claude-haiku-5-5) AI 생성 참고 자료입니다. 투자 판단의 근거로 사용하지 마세요.</p>"""
 
     return header_html + sec1 + sec2 + sec2_dart + sec3 + sec4 + sec5 + sec6 + "</div>"
 
@@ -469,7 +469,7 @@ def build_full_report(rows: list[dict], report_date: str) -> str:
     <!-- 푸터 -->
     <div style="background:#f5f5f5;padding:14px 24px;text-align:center;border-top:1px solid #e0e0e0;">
       <p style="margin:0;color:#aaa;font-size:11px;">AI 생성 분석 리포트입니다. 투자 판단의 근거로 사용하지 마세요.</p>
-      <p style="margin:4px 0 0 0;color:#bbb;font-size:10px;">데이터: KRX(pykrx), FinanceDataReader, DART(공시) &nbsp;|&nbsp; 분석: Claude claude-haiku-4-5</p>
+      <p style="margin:4px 0 0 0;color:#bbb;font-size:10px;">데이터: KRX(pykrx), FinanceDataReader, DART(공시) &nbsp;|&nbsp; 분석: Claude claude-haiku-5-5</p>
     </div>
 
   </div>

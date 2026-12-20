@@ -17,7 +17,7 @@ config.json / DB
             │     [pykrx] PER, PBR, EPS, BPS, 배당수익률 + 시장평균
             │     [DART]  3개년 재무제표: 매출, 영업이익, 순이익, ROE, 부채비율
             ├── generate_report.py    → .tmp/analysis_report.html
-            │     6단계 분석 + Claude API(claude-haiku-4-5) 매수/매도 판정 + HTML 생성
+            │     6단계 분석 + Claude API(claude-haiku-5-5) 매수/매도 판정 + HTML 생성
             └── send_email.py         → Gmail 발송
 ```
 
@@ -28,7 +28,7 @@ config.json / DB
 | 가격/기술적 지표 | FinanceDataReader + pandas-ta |
 | 시장 재무비율 (PER/PBR 등) | pykrx (KRX 공식) |
 | 3개년 재무제표 | DART 공시 API (OpenDartReader) |
-| 종목 분석 AI | Claude API — claude-haiku-4-5-20251001 |
+| 종목 분석 AI | Claude API — claude-haiku-5-5 |
 
 ---
 
@@ -114,4 +114,5 @@ python tools/r02/generate_report.py     # HTML만 생성 (이메일 미발송)
 
 - **DART 데이터 시점:** 연간 사업보고서(11011) 기준 — 분기 데이터 아님. 최신 실적은 직전 연도 기준
 - **Claude API 비용:** 종목당 약 1회 API 호출. 종목 수가 많으면 그만큼 과금됨
+- **AI 모델 교체 시:** `.env`의 `AI_MODEL`만 바꾸면 됨. 단 Claude 5.x 모델은 답 앞에 '생각(thinking)' 블록이 붙고 그 토큰도 `max_tokens`에 포함됨 → `analyze_stock.py`는 text 블록만 읽고 한도를 16000으로 둠. 모델을 바꾼 뒤에는 `run_manual_r02.py --tickers "005930"`로 1종목 시험 발송해 등급이 정상(파싱 실패 아님)인지 확인
 - **분석은 참고용:** 본 리포트는 AI가 생성한 참고 자료이며 투자 조언이 아님

@@ -1,5 +1,5 @@
 """
-종목 분석 엔진 Tool — Claude API (claude-haiku-4-5)
+종목 분석 엔진 Tool — Claude API (claude-haiku-5-5)
 재무 지표 + 기술적 지표 + DART 재무제표를 Claude API에 제공하여
 증권사 애널리스트 수준의 6단계 분석 및 매수/매도 추천을 생성합니다.
 
@@ -184,18 +184,28 @@ def analyze(stock_data: dict, fundamentals: dict, market_avgs: dict) -> dict:
     prompt = _build_prompt(stock_data, fundamentals, market_avgs)
 
     provider = os.environ.get("AI_PROVIDER", "anthropic").strip().lower()
-    model = os.environ.get("AI_MODEL", "claude-haiku-4-5-20251001").strip()
+    model = os.environ.get("AI_MODEL", "claude-haiku-5-5").strip()
 
     def _call_anthropic() -> str:
         import anthropic
         client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
-        response = client.messages.create(
+        kwargs = dict(
             model=model,
-            max_tokens=1024,
+            max_tokens=16000,  # 5.x 모델은 생각(thinking) 토큰도 이 한도에 포함됨
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": prompt}],
         )
-        return response.content[0].text.strip()
+        if "haiku-4-5" not in model:
+            # 5.x 모델: 생각 깊이를 낮춰 비용·속도 절약 (4.5는 이 옵션 미지원)
+            kwargs["output_config"] = {"effort": "low"}
+        response = client.messages.create(**kwargs)
+        if response.stop_reason == "refusal":
+            raise RuntimeError("모델이 응답을 거절함 (refusal)")
+        if response.stop_reason == "max_tokens":
+            raise RuntimeError("응답 길이 한도 초과 (max_tokens)")
+        # 5.x 모델은 응답 앞에 thinking 블록이 붙으므로 text 블록만 골라 읽음
+        text = "".join(b.text for b in response.content if b.type == "text")
+        return text.strip()
 
     def _call_ollama() -> str:
         import requests
